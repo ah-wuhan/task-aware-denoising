@@ -167,6 +167,40 @@ configuration on out-of-bag images. The resulting
 `selection_aware_selection_frequency.csv` supplies the reported stability
 frequencies.
 
+### 5. TVC manuscript: grouped PolyU analysis
+
+Run this step after the PolyU experiment in step 2. The main analysis holds
+out one filename-based group at a time. The group bootstrap resamples groups
+and repeats configuration selection before scoring the omitted groups.
+
+```bash
+python scripts/grouped_polyu.py outputs/polyu/real_all_results.csv outputs/grouped --groups results/tvc/group_mapping.csv
+```
+
+Repeat with `--orb-penalty 10`, `25`, `50`, and `100` and a different output
+directory for each run to reproduce the ORB penalty sensitivity analysis.
+The `Strength-only` column in the CSV files corresponds to DRUNet-only mixing
+in the TVC manuscript. Steps 3 and 4 are the crop-level analyses.
+
+### 6. TVC manuscript: fixed-configuration transfer to SIDD
+
+Obtain the [SIDD validation data](https://abdokamel.github.io/sidd/) in paired
+sRGB PNG format. The [YeTI dataset mirror](https://huggingface.co/datasets/BWLim/YeTI)
+provides this layout in `sidd_val.tar.gz`. The `validation` directory must
+contain `input` and `groundtruth`, each containing 1,280 files named
+`0000-0000.png` through `0039-0031.png`.
+
+```bash
+python scripts/sidd_transfer.py outputs/polyu/real_all_results.csv data/SIDD/validation scripts/run_polyu.py . outputs/sidd
+```
+
+Use this repository's trusted `scripts/run_polyu.py` as the third argument.
+The script selects configurations on PolyU, freezes them for evaluation
+on SIDD, and resamples SIDD source images to obtain paired intervals.
+`results/tvc/` contains the grouped PolyU results, the penalty sensitivity
+summary, and the SIDD configurations, per-block scores, and summaries used
+in the TVC manuscript. The original results remain in `results/paper_tables/`.
+
 ## Fixed evaluation settings
 
 - Output mixing: `x_alpha = (1 - alpha) * noisy + alpha * denoised`, with
