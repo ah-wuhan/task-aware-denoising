@@ -1,0 +1,11 @@
+has_reference_edges,strategy,size,mean
+False,Joint,993,0.0
+False,Model-only,993,0.0
+False,Noisy,993,0.0
+False,PSNR-oriented,993,0.0
+False,Sequential,993,0.0
+True,Joint,287,0.3171865374291306
+True,Model-only,287,0.29695438207340463
+True,Noisy,287,0.22322797727685637
+True,PSNR-oriented,287,0.3789227554150193
+True,Sequential,287,0.23160351787718647

@@ -1,0 +1,11 @@
+task,strategy,model,alpha
+ORB,Noisy,DRUNet,0.0
+ORB,PSNR-oriented,TV,0.5
+ORB,Model-only,NLM,1.0
+ORB,Sequential,NLM,0.0
+ORB,Joint,BM3D,0.0
+Canny,Noisy,DRUNet,0.0
+Canny,PSNR-oriented,TV,0.5
+Canny,Model-only,BM3D,1.0
+Canny,Sequential,BM3D,0.1
+Canny,Joint,TV,0.3
