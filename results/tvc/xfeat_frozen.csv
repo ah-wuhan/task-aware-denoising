@@ -1,0 +1,7 @@
+strategy,model,alpha
+Noisy,Noisy,0.0
+PSNR,TV,0.5
+DRUNet,DRUNet,1.0
+Model-only,DRUNet,1.0
+Sequential,DRUNet,1.0
+Joint,DRUNet,1.0
